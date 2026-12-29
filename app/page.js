@@ -91,7 +91,7 @@ export default function Home() {
           <div className="showreel grid">
             <p className="sticky">Showreel<br />(2021 — 2026)</p>
             <button className="tv" id="tv" type="button" aria-label="Play showreel">
-              <video src="/media/showreel.mp4" poster="/media/showreel.jpg" muted loop playsInline preload="metadata" tabIndex={-1} />
+              <video src="/media/showreel-preview.mp4" poster="/media/showreel.jpg" muted loop playsInline preload="metadata" tabIndex={-1} />
               <span className="tv-cta" aria-hidden="true">
                 <span>{[0, 1, 2, 3].map((n) => <i key={n}>Play showreel</i>)}</span>
               </span>
@@ -121,7 +121,10 @@ export default function Home() {
         <section id="cases" aria-label="Projects">
           {projects.map((p) => (
             <article className="case" key={p.slug}>
-              <img className="case-image" src={p.image} alt="" loading="lazy" decoding="async" />
+              <picture>
+                <source media="(width < 768px)" srcSet={p.imageSmall} />
+                <img className="case-image" src={p.image} alt="" loading="lazy" decoding="async" />
+              </picture>
               <h2 className="case-name">{p.name}</h2>
               <div className="shots" data-name={p.name}>
                 {p.shots.map((src, i) => (

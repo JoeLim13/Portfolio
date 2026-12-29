@@ -58,15 +58,17 @@ Labels are uppercase. Statements and body text are sentence case.
 There is no accent colour. Colour comes from the project photos.
 
 ### Ink edge
-Every piece of text over the page gets a rough printed edge from an SVG filter:
+In Chrome, Edge and Firefox on desktop, text over the page gets a rough printed edge from an SVG filter:
 
 | Filter | Use on |
 |---|---|
-| `#ink-sm` | Labels, small text, mobile headlines |
-| `#ink-md` | Desktop headlines, mobile titles |
-| `#ink-lg` | Desktop project and skill titles |
+| `var(--ink-sm)` | Labels, small text, mobile headlines |
+| `var(--ink-md)` | Desktop headlines, mobile titles |
+| `var(--ink-lg)` | Desktop project and skill titles |
 
-Text without the filter looks like a different font. Put the filter on a **wrapper, never on a `.link`**: the hover tape sticks out past the link and needs the wrapper's padding (see `.start-project`).
+Safari and phones get no filter (`--ink-*` is `none` there): Safari draws SVG filters in software, which froze scrolling for up to half a second and distorted the letters. Always use the variables, never `url(#ink-…)` directly.
+
+Put the filter on a **wrapper, never on a `.link`**: the hover tape sticks out past the link and needs the wrapper's padding (see `.start-project`).
 
 ### Layers
 Backdrop 0, `main` 1, viewer 90 (inside `main`), "Start a project" 100, loader 200.
@@ -118,24 +120,25 @@ With `prefers-reduced-motion`: no smooth scroll, reveals or tape (links underlin
 
 **Add a project:**
 1. Add a `project(slug, name, role, year, company, shots, url)` line in `content.js`, where `shots` is the number of screenshots.
-2. Add `public/media/<slug>.webp`, about 2000x1300, dark enough at the top for a white title.
+2. Add `public/media/<slug>.webp`, about 2000x1300, dark enough at the top for a white title, and a portrait crop for phones, 880x1300, as `<slug>-small.webp`.
 3. Add `public/media/shots/<slug>-1.webp` and so on, 1280x960 (4:3). Four to six fit best.
 4. Update the project list in `tools/showreel/reel.html` and render again.
 
-**Add a section:** number its label (`/07`), use `.grid`, add its small text to the `#ink-sm` selector list in `globals.css`, and use `data-lines` for reveals. Add it to `NAV` in `page.js`.
+**Add a section:** number its label (`/07`), use `.grid`, add its small text to the `--ink-sm` selector list in `globals.css`, and use `data-lines` for reveals. Add it to `NAV` in `page.js`.
 
 **Render the showreel** (needs Chrome and ffmpeg):
 
     npm i --no-save playwright-core
     node tools/showreel/render.mjs
 
-It overwrites `showreel.mp4` and `showreel.jpg`, unless you pass another output folder.
+It overwrites `showreel.mp4`, `showreel-preview.mp4` (the small one playing in the page) and `showreel.jpg`, unless you pass another output folder.
 
 **Change the domain:** `site.url` in `content.js`, the sitemap line in `public/robots.txt`, and the link inside the resume PDF.
 
 ## Before you call a change done
 
 - `npm run build` passes. It writes to `build/`.
+- Check real mobile Safari (Xcode's iPhone simulator works), not just a narrow Chrome window.
 - Check 1440 and 390 wide, reduced motion, and keyboard only.
 - Run axe. The last run had 0 violations.
 - Scrolling stays near 60fps.
@@ -148,7 +151,7 @@ Free Unsplash photos: Virtuals by jonakoh, Mednefits by Brandon Holmes, Lumi by 
 
 ## Known gaps
 
-- Tested in Chrome only. Safari, Firefox and real phones are unchecked.
+- Tested in Chrome and the iPhone simulator. Firefox and Android phones are unchecked.
 - Accenture shows its public site, not the actual work.
 - The large image in the viewer cannot be swiped.
 - The layout is very close to Propagande's. Making it more distinct is worthwhile.

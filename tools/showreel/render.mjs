@@ -38,6 +38,8 @@ try {
   const video = join(out, "showreel.mp4");
   execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", join(tmp, "list.txt"), "-c", "copy", "-movflags", "+faststart", video]);
   execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", "2.2", "-i", video, "-frames:v", "1", "-q:v", "4", join(out, "showreel.jpg")]);
+  // the small silent version that plays inside the page
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", video, "-vf", "scale=640:-2,fps=24", "-crf", "30", "-pix_fmt", "yuv420p", "-movflags", "+faststart", join(out, "showreel-preview.mp4")]);
   console.log(`wrote ${video}`);
 } finally {
   await browser.close();
