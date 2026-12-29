@@ -283,6 +283,7 @@ export default function Experience() {
           const shots = el.querySelector(".shots");
           const thumbs = gsap.utils.toArray(shots.children);
           const side = (i) => Math.sign(i - (thumbs.length - 1) / 2);
+          shots.style.scrollSnapType = "none"; // or the strip snaps to a thumbnail that is still flying in
           gsap.from(thumbs, {
             xPercent: (i) => side(i) * 200,
             yPercent: (i) => side(i) * -20,
@@ -291,6 +292,7 @@ export default function Experience() {
             duration: 0.8,
             ease: "expo.out",
             stagger: { each: 0.045, from: "center" },
+            onComplete: () => { shots.style.scrollSnapType = ""; },
             scrollTrigger: { trigger: el, start: "top 35%", once: true },
           });
           if (window.innerWidth >= 1024)

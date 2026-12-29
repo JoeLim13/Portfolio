@@ -4,16 +4,16 @@ html { font-size: min(15px, 2.48756vw); }
 @media (width >= 1024px) { html { font-size: 0.666667vw; } }
 
 /* Rough printed text edges. Safari draws SVG filters in software: scrolling freezes and letters turn
-   blobby, so Safari (the only browser that knows -apple-system-body) and phones get clean text. */
-:root { --ink-sm: url(#ink-sm); --ink-md: url(#ink-md); --ink-lg: url(#ink-lg); }
-@supports (font: -apple-system-body) { :root { --ink-sm: none; --ink-md: none; --ink-lg: none; } }
-@media (hover: none) { :root { --ink-sm: none; --ink-md: none; --ink-lg: none; } }
+   blobby, so Safari (the only browser that knows -apple-system-body) and phones get a font with rough edges instead. */
+:root { --face: var(--font); --ink-sm: url(#ink-sm); --ink-md: url(#ink-md); --ink-lg: url(#ink-lg); }
+@supports (font: -apple-system-body) { :root { --face: var(--font-rough), var(--font); --ink-sm: none; --ink-md: none; --ink-lg: none; } }
+@media (hover: none) { :root { --face: var(--font-rough), var(--font); --ink-sm: none; --ink-md: none; --ink-lg: none; } }
 
 *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   background: #000;
   color: #fff;
-  font: 640 1.7rem/1.8rem var(--font), "Helvetica Neue", Arial, sans-serif;
+  font: 640 1.7rem/1.8rem var(--face), "Helvetica Neue", Arial, sans-serif;
   letter-spacing: 0;
   cursor: default;
   overflow-x: clip;
@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1.3rem; }
 .shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 5; }
 .headline { font-size: 3.4rem; line-height: 3.6rem; letter-spacing: -0.02em; filter: var(--ink-sm); }
-.giant { font-weight: 740; width: 100%; font-size: 15.7vw; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; position: relative; }
+.giant { font-family: var(--font); font-weight: 740; width: 100%; font-size: 15.7vw; line-height: 0.8; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; position: relative; }
 .giant canvas { position: absolute; pointer-events: none; }
 .giant.inked { color: transparent; }
 

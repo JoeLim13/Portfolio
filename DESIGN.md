@@ -15,6 +15,7 @@ Read this before changing the site. It covers what exists, why it is built that 
 | `components/gl.js` | WebGL: backdrop, cursor trail, giant titles |
 | `public/media/` | `<slug>.webp` backgrounds, `shots/<slug>-<n>.webp` screenshots, showreel, portrait, `og.jpg` |
 | `tools/showreel/` | Source and render script for the showreel |
+| `app/fonts/`, `tools/rough-font/` | Rough font for Safari and phones, and its build script |
 
 Stack: Next.js 16 (App Router, static export to `build/`), React 19, GSAP (ScrollTrigger, SplitText), Lenis, raw WebGL1. Plain JavaScript and CSS; no Tailwind, no UI kit, no three.js.
 
@@ -32,7 +33,7 @@ Stack: Next.js 16 (App Router, static export to `build/`), React 19, GSAP (Scrol
 Grid: `.grid` is 4 columns on mobile and 12 from 1024px. Page margin: `1.4rem` mobile, `2rem` desktop.
 
 ### Type
-Inter Tight only, as a variable font (`--font`, set in `app/layout.js`). Two weights: **640** for text, **740** for titles.
+Inter Tight only (plus its rough cut for Safari and phones, see Ink edge), as a variable font (`--font`, set in `app/layout.js`). Two weights: **640** for text, **740** for titles.
 
 | Role | Class | Mobile | Desktop |
 |---|---|---|---|
@@ -66,7 +67,7 @@ In Chrome, Edge and Firefox on desktop, text over the page gets a rough printed 
 | `var(--ink-md)` | Desktop headlines, mobile titles |
 | `var(--ink-lg)` | Desktop project and skill titles |
 
-Safari and phones get no filter (`--ink-*` is `none` there): Safari draws SVG filters in software, which froze scrolling for up to half a second and distorted the letters. Always use the variables, never `url(#ink-…)` directly.
+Safari and phones get no filter (`--ink-*` is `none` there): Safari draws SVG filters in software, which froze scrolling for up to half a second and distorted the letters. They use a rough cut of Inter Tight instead (`--face`), with the worn edge built into the letters. `.giant` keeps the clean font, because the canvas adds its own ink. Always use the variables, never `url(#ink-…)` directly.
 
 Put the filter on a **wrapper, never on a `.link`**: the hover tape sticks out past the link and needs the wrapper's padding (see `.start-project`).
 
@@ -132,6 +133,8 @@ With `prefers-reduced-motion`: no smooth scroll, reveals or tape (links underlin
     node tools/showreel/render.mjs
 
 It overwrites `showreel.mp4`, `showreel-preview.mp4` (the small one playing in the page) and `showreel.jpg`, unless you pass another output folder.
+
+**Change the rough font:** edit the wobble in `CUTS` in `tools/rough-font/build.py` and run it; the steps are at the top of the file. It covers basic Latin only, so other characters fall back to clean Inter Tight. Add them to `CHARS`.
 
 **Change the domain:** `site.url` in `content.js`, the sitemap line in `public/robots.txt`, and the link inside the resume PDF.
 
