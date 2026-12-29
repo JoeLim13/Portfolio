@@ -4,3 +4,14 @@
 
 [build.environment]
   NODE_VERSION = "22" # Next.js 16 needs 20.9 or newer
+
+# Next.js puts a content hash in these file names, so they never change
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"

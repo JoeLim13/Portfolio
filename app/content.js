@@ -35,7 +35,7 @@ export const about = {
   ],
 };
 
-// image: full-screen background, public/media/<slug>.webp (free Unsplash photos).
+// image: full-screen background, public/media/<slug>.webp (free Unsplash photos), with a portrait crop for phones in <slug>-small.webp.
 // shots: the thumbnail strip, public/media/shots/<slug>-1.webp and so on.
 const project = (slug, name, role, year, company, shots, url) => ({
   slug,
@@ -45,6 +45,7 @@ const project = (slug, name, role, year, company, shots, url) => ({
   company,
   url,
   image: `/media/${slug}.webp`,
+  imageSmall: `/media/${slug}-small.webp`,
   shots: Array.from({ length: shots }, (_, i) => `/media/shots/${slug}-${i + 1}.webp`),
 });
 

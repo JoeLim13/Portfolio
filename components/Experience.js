@@ -225,13 +225,18 @@ export default function Experience() {
         return;
       }
 
+      // Safari only starts lazy images when they are almost on screen: fetch them once the page has settled
+      const warm = setTimeout(() => $$("main img[loading=lazy]").forEach((img) => { img.loading = "eager"; }), 2500);
+      cleanups.push(() => clearTimeout(warm));
+
       const ctx = gsap.context(() => {
         // ---- intro
+        const quick = window.innerWidth < 768; // phones get to the content sooner
         const count = { n: 0 };
         const intro = gsap.timeline();
         intro.to(count, {
           n: 100,
-          duration: 0.9,
+          duration: quick ? 0.4 : 0.9,
           ease: "power2.inOut",
           onUpdate: () => { countRef.current.textContent = Math.round(count.n); },
           onComplete: () => { root.dataset.ready = ""; },
@@ -255,7 +260,7 @@ export default function Experience() {
                 duration: 1.2,
                 stagger: 0.08,
                 ease: "expo.out",
-                delay: inHero && !("ready" in root.dataset) ? 1.6 : 0,
+                delay: inHero && !("ready" in root.dataset) ? (quick ? 0.6 : 1.6) : 0,
                 scrollTrigger: inHero ? undefined : { trigger: el, start: "top 88%", once: true },
               }),
           });
